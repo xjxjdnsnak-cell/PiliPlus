@@ -1,3 +1,4 @@
+import 'package:PiliPlus/pages/common/reply/dafeiyu/panel.dart';
 import 'package:PiliPlus/common/skeleton/video_reply.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -179,7 +180,13 @@ mixin CommonDynPageMixin<T extends StatefulWidget>
     );
   }
 
-  Widget replyList(LoadingState<List<ReplyInfo>?> loadingState) {
+  Widget replyList(LoadingState<List<ReplyInfo>?> loadingState) => DafeiyuPanel(
+    subject: (controller.replyType, controller.oid),
+    replies: loadingState.dataOrNull ?? const [],
+    sliver: _replyList(loadingState),
+  );
+
+  Widget _replyList(LoadingState<List<ReplyInfo>?> loadingState) {
     switch (loadingState) {
       case Loading():
         return const SliverPrototypeExtentList(

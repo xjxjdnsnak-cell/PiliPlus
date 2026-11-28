@@ -1,3 +1,5 @@
+import 'package:PiliPlus/pages/common/reply/dafeiyu/panel.dart';
+
 import 'dart:math';
 
 import 'package:PiliPlus/common/assets.dart';
@@ -463,13 +465,13 @@ class ReplyItemGrpc extends StatelessWidget {
   );
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => dafeiyuRow(context, replyItem, () {
     final colorScheme = ColorScheme.of(context);
 
     return reason != null
         ? _buildPlaceholder(context, colorScheme)
         : _buildCommon(context, colorScheme);
-  }
+  });
 
   Widget _buildPlaceholder(BuildContext context, ColorScheme colorScheme) {
     return _replyItemLayout(
@@ -860,12 +862,16 @@ class ReplyItemGrpc extends StatelessWidget {
       context: context,
       items: [
         for (var i = 0; i < replies.length; i++)
-          _buildSubReplyItem(
-            context: context,
-            colorScheme: colorScheme,
-            childReply: replies[i],
-            index: i,
-            length: length,
+          dafeiyuRow(
+            context,
+            replies[i],
+            () => _buildSubReplyItem(
+              context: context,
+              colorScheme: colorScheme,
+              childReply: replies[i],
+              index: i,
+              length: length,
+            ),
           ),
         if (extraRow)
           _buildMoreRepliesRow(colorScheme: colorScheme, length: length),

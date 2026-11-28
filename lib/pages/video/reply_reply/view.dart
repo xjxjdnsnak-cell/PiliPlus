@@ -1,3 +1,4 @@
+import 'package:PiliPlus/pages/common/reply/dafeiyu/panel.dart';
 import 'package:PiliPlus/common/skeleton/video_reply.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -195,23 +196,25 @@ class _VideoReplyReplyPanelState extends State<VideoReplyReplyPanel>
         controller: scrollController,
         physics: const AlwaysScrollableScrollPhysics(),
         slivers: [
-          if (!isDialogue) ...[
-            if ((widget.firstFloor ?? controller.firstFloor.value)
-                case final firstFloor?)
-              _header(firstFloor)
-            else
-              Obx(() {
-                final firstFloor = controller.firstFloor.value;
-                if (firstFloor == null) {
-                  return const SliverToBoxAdapter();
-                }
-                return _header(firstFloor);
-              }),
-            _sortWidget(theme.colorScheme),
-          ],
-          Obx(
-            () => _buildBody(controller.loadingState.value),
-          ),
+          Obx(() {
+            final state = controller.loadingState.value;
+            final root = isDialogue ? null : firstFloor;
+            return DafeiyuPanel(
+              subject: (widget.replyType, widget.oid),
+              replies: state.dataOrNull ?? const [],
+              root: root,
+              previews: false,
+              sliver: SliverMainAxisGroup(
+                slivers: [
+                  if (!isDialogue) ...[
+                    if (root != null) _header(root),
+                    _sortWidget(theme.colorScheme),
+                  ],
+                  _buildBody(state),
+                ],
+              ),
+            );
+          }),
         ],
       ),
     );

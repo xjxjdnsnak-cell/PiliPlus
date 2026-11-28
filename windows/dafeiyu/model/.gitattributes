@@ -1,0 +1,3 @@
+# SHA-256 values in manifest.json cover the exact bytes of the frozen assets.
+*.json -text whitespace=cr-at-eol
+*.onnx binary
