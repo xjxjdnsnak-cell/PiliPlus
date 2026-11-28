@@ -1,3 +1,4 @@
+import 'package:PiliPlus/pages/common/reply/dafeiyu/panel.dart';
 import 'package:PiliPlus/common/skeleton/video_reply.dart';
 import 'package:PiliPlus/common/sliver_single_child_delegate.dart';
 import 'package:PiliPlus/common/style.dart';
@@ -113,7 +114,14 @@ class _VideoReplyPanelState extends State<VideoReplyPanel>
                   }),
                 ),
               ),
-              Obx(() => _buildBody(controller.loadingState.value)),
+              Obx(() {
+                final state = controller.loadingState.value;
+                return DafeiyuPanel(
+                  subject: (controller.replyType, controller.oid),
+                  replies: state.dataOrNull ?? const [],
+                  sliver: _buildBody(state),
+                );
+              }),
             ],
           ),
           fab: SlideTransition(

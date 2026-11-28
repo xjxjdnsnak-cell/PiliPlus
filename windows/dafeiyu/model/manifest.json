@@ -1,0 +1,16 @@
+{
+  "schema": 1,
+  "name": "tb-hard-perchannel-qint8",
+  "base_model": "huawei-noah/TinyBERT_4L_zh",
+  "quantization": "dynamic per-channel QInt8 (MatMul+Gather; pooler & classifier kept FP32)",
+  "max_length": 128,
+  "mention_pattern": "@([^\\s@:：，,。！!?？]{1,24})",
+  "mention_replacement": "@某人",
+  "threshold": 0.9905704259872437,
+  "threshold_source": "validation_2764_1pct_fpr_cap",
+  "files": {
+    "tb-hard-perchannel-qint8.onnx": "72af82be617ab6b01c5373a546bb3e103418decc03079a83dfd626a7242289aa",
+    "tokenizer.json": "a7a002f10a1b86cfec8d77a14bfdbde8c556499091dca2d1523e94d3de1a6c6b",
+    "tokenizer_config.json": "6caa246ea2b4e7d61a9026e9298d7c1a74460e3ccf599ceba9318c5adaf49b69"
+  }
+}
